@@ -14,10 +14,11 @@ const DISCIPLINAS = [
 const GRUPOS = {esp:{nome:"Específicos",q:15,pts:60}, por:{nome:"Português",q:5,pts:10}, mat:{nome:"Matemática",q:5,pts:5}, inf:{nome:"Informática",q:5,pts:5}, mar:{nome:"Marabá",q:10,pts:20}};
 
 // Plano provisório: cada dia lista tópicos "disciplina:posição" (a partir de 1).
+// mar:4 aparece em vários dias porque concentra as questões da Lei Orgânica (até 15 novas por dia).
 const PLANO = [
  ["esp-con:1","por:1"],["esp-con:2","mar:2"],["esp-con:3","por:3"],["esp-con:4","mar:10"],["esp-con:5","esp-con:6","por:2"],["esp-con:7","mar:1"],["REVISAO","por:5"],
  ["esp-pen:1","mar:9"],["esp-pen:2","por:6"],["esp-pen:3","mar:3"],["esp-pen:4","esp-pen:5"],["esp-cpp:1","por:7"],["esp-cpp:2","esp-cpp:3","mar:4"],["esp-cpp:4","esp-cpp:5"],
  ["esp-fed:1","mar:5"],["esp-fed:2","por:8"],["esp-fed:3","esp-fed:4","mar:6"],["esp-fed:5","esp-fed:6"],["esp-fed:7","por:9"],["esp-fed:8","esp-fed:9","mar:7"],["esp-adm:1","esp-adm:2","por:10"],["esp-adm:3","mar:8"],
- ["esp-mun:1","esp-mun:2","inf:1","mat:1"],["esp-mun:3","inf:2","inf:3"],["esp-mun:4","esp-mun:5","mat:2","inf:4"],["esp-mun:6","mat:3","inf:5"],["por:4","mat:4","inf:6"],["mat:5","inf:7","inf:8"],
+ ["esp-mun:1","esp-mun:2","inf:1","mat:1","mar:4"],["esp-mun:3","inf:2","inf:3","mar:4"],["esp-mun:4","esp-mun:5","mat:2","inf:4","mar:4"],["esp-mun:6","mat:3","inf:5","mar:4"],["por:4","mat:4","inf:6","mar:4"],["mat:5","inf:7","inf:8"],
  ["SIMULADO"],["REVISAO"],["REVISAO"],["SIMULADO"],["REVISAO"],["REVISAO"],["SIMULADO"],["REVISAO"],["SIMULADO"],["REVISAO"],["REVISAO"]
 ];

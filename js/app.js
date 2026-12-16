@@ -49,6 +49,8 @@ const DIAS_SEM=["dom","seg","ter","qua","qui","sex","sáb"];
 const tituloDia=i=>{const p=PLANO[i];return !p?"revisão final":p[0]==="SIMULADO"?"Simulado":p[0]==="REVISAO"?"Revisão":nomeTopico(p[0])};
 const planoHoje=()=>S.plan&&S.plan.dia===diaAtual()&&!S.plan.fim?S.plan:null;
 
+// Tópico com muitas questões novas é dividido entre os dias do plano em que aparece.
+const NOVAS_POR_TOPICO=15;
 function montarPlano(min){
   const i=diaAtual(), tops=PLANO[i].filter(t=>t.includes(":")), k=min/120, m=v=>Math.max(3,Math.round(v*k));
   const passos=[];
@@ -57,7 +59,7 @@ function montarPlano(min){
   if(PLANO[i][0]==="SIMULADO")passos.push({tipo:"simulado",min:min});
   else{
     tops.forEach(t=>passos.push({tipo:"teoria",t,min:m(50/tops.length)}));
-    const doDia=ativas().filter(q=>tops.includes(q.t)), novas=mistura(doDia.filter(nova)), antigas=mistura(doDia.filter(descansada));
+    const doDia=ativas().filter(q=>tops.includes(q.t)), novas=mistura(tops.flatMap(t=>mistura(doDia.filter(q=>q.t===t&&nova(q))).slice(0,NOVAS_POR_TOPICO))), antigas=mistura(doDia.filter(descansada));
     let ids=[...novas,...antigas.slice(0,novas.length?Math.max(1,Math.round(novas.length*.2)):5)].map(q=>q.id);
     if(PLANO[i][0]==="REVISAO")ids=[...new Set([...ids,...escolher(ativas().filter(q=>S.r[q.id]),15).map(q=>q.id)])].slice(0,15);
     if(ids.length)passos.push({tipo:"quest",ids,min:m(45)});
